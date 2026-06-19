@@ -1,0 +1,103 @@
+CREATE TABLE walmart_sales(
+    Store INT,
+    Dept INT,
+    Date DATE,
+    Weekly_Sales NUMERIC,
+    IsHoliday BOOLEAN
+);
+CREATE TABLE stores(
+    Store INT,
+    Type VARCHAR(5),
+    Size INT
+);
+CREATE TABLE features(
+    Store INT,
+    Date DATE,
+    Temperature NUMERIC,
+    Fuel_Price NUMERIC,
+    MarkDown1 NUMERIC,
+    MarkDown2 NUMERIC,
+    MarkDown3 NUMERIC,
+    MarkDown4 NUMERIC,
+    MarkDown5 NUMERIC,
+    CPI NUMERIC,
+    Unemployment NUMERIC,
+    IsHoliday BOOLEAN
+);
+
+SELECT * FROM walmart_sales LIMIT 5;
+SELECT COUNT(*)
+FROM walmart_sales;
+
+DROP TABLE walmart_sales;
+CREATE TABLE walmart_sales(
+    Store INT,
+    Dept INT,
+    Date DATE,
+    Weekly_Sales NUMERIC,
+    IsHoliday BOOLEAN
+);
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public';
+
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema='public';
+
+CREATE TABLE stores(
+    Store INT,
+    Type VARCHAR(5),
+    Size INT
+);
+SELECT COUNT(*)
+FROM stores;
+
+SELECT *
+FROM stores
+LIMIT 5;
+
+SELECT SUM(weekly_sales) AS total_sales
+FROM walmart_sales;
+
+SELECT *
+FROM walmart_sales
+LIMIT 5;
+
+SELECT COUNT(*)
+FROM walmart_sales;
+
+SELECT Store,
+SUM(Weekly_Sales) AS Sales
+FROM walmart_sales
+GROUP BY Store
+ORDER BY Sales DESC
+LIMIT 10;
+
+SELECT EXTRACT(YEAR FROM date) AS year,
+       SUM(weekly_sales) AS total_sales
+FROM walmart_sales
+GROUP BY year
+ORDER BY year;
+
+SELECT EXTRACT(MONTH FROM date) AS month,
+       SUM(weekly_sales) AS total_sales
+FROM walmart_sales
+GROUP BY month
+ORDER BY month;
+
+SELECT isholiday,
+       AVG(weekly_sales) AS average_sales
+FROM walmart_sales
+GROUP BY isholiday;
+
+SELECT s.type,
+       SUM(w.weekly_sales) AS total_sales
+FROM walmart_sales w
+JOIN stores s
+ON w.store = s.store
+GROUP BY s.type
+ORDER BY total_sales DESC;
+
+
+ 
